@@ -51,6 +51,7 @@ app.get('/', function(req, res){
 
 ## Examples
 
+<a href="https://www.runnable.com/#jaredhanson/connect-flash/server.js/launch" target="_blank"><img src="https://www.runnable.com/external/styles/assets/runnablebtn.png" style="width:67px;height:25px;"></a>  
 For an example using connect-flash in an Express 3.x app, refer to the [express3](https://github.com/jaredhanson/connect-flash/tree/master/examples/express3)
 example.
 
