@@ -14,7 +14,6 @@ function MockRequestWithoutSession() {
 function MockResponse() {
 }
 
-
 vows.describe('flash').addBatch({
 
   'middleware': {
@@ -202,6 +201,39 @@ vows.describe('flash').addBatch({
         req.flash('info', 'It works!');
         assert.lengthOf(Object.keys(req.session.flash), 1);
         assert.lengthOf(req.session.flash['info'], 1);
+      },
+    },
+  },
+
+  'max_queue_size': {
+    topic: function() {
+      return flash({max_queue_size: 3});
+    },
+
+    'when handling a request': {
+      topic: function(flash) {
+        var self = this;
+        var req = new MockRequest();
+        var res = new MockResponse();
+
+        function next(err) {
+          self.callback(err, req, res);
+        }
+        process.nextTick(function () {
+          flash(req, res, next)
+        });
+      },
+
+      'should throw out old entries when more than max_queue_size items are added' : function(err, req, res) {
+        assert.equal(req.flash('error', '1'), 1);
+        assert.equal(req.flash('error', '2'), 2);
+        assert.equal(req.flash('error', '3'), 3);
+        assert.equal(req.flash('error', '4'), 3);
+        assert.equal(req.flash('error', '5'), 3);
+        assert.deepEqual(req.flash('error'), ['3', '4', '5'])
+
+        assert.equal(req.flash('info', ['1', '2', '3', '4']), 3)
+        assert.deepEqual(req.flash('info'), [ '2', '3', '4' ])
       },
     },
   },
