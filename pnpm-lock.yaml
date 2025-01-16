@@ -1,0 +1,38 @@
+lockfileVersion: '9.0'
+
+settings:
+  autoInstallPeers: true
+  excludeLinksFromLockfile: false
+
+importers:
+
+  .:
+    devDependencies:
+      vows:
+        specifier: 0.6.x
+        version: 0.6.4
+
+packages:
+
+  diff@1.0.8:
+    resolution: {integrity: sha512-1zEb73vemXFpUmfh3fsta4YHz3lwebxXvaWmPbFv9apujQBWDnkrPDLXLQs1gZo4RCWMDsT89r0Pf/z8/02TGA==}
+    engines: {node: '>=0.3.1'}
+
+  eyes@0.1.8:
+    resolution: {integrity: sha512-GipyPsXO1anza0AOZdy69Im7hGFCNB7Y/NGjDlZGJ3GJJLtwNSb2vrzYrTYJRrRloVx7pl+bhUaTB8yiccPvFQ==}
+    engines: {node: '> 0.1.90'}
+
+  vows@0.6.4:
+    resolution: {integrity: sha512-CnnxhTuz08RHlAEagUSH6806IMxlOvYK5Nz5CyRGaqk9m2qVsP/0vtNBtU9rUS0TTrx3JYmPtHwIELaf+91t0Q==}
+    hasBin: true
+
+snapshots:
+
+  diff@1.0.8: {}
+
+  eyes@0.1.8: {}
+
+  vows@0.6.4:
+    dependencies:
+      diff: 1.0.8
+      eyes: 0.1.8
