@@ -5,7 +5,7 @@
   "keywords": ["connect", "express", "flash", "messages"],
   "repository": {
     "type": "git",
-    "url": "git://github.com/jaredhanson/connect-flash.git"
+    "url": "git+https://github.com/jaredhanson/connect-flash.git"
   },
   "bugs": {
     "url": "http://github.com/jaredhanson/connect-flash/issues"
